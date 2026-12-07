@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chalkboard Draft</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="morning-light" aria-hidden="true"></div>
+
+  <main class="workspace">
+    <header class="studio-header">
+      <h1>Chalkboard Draft</h1>
+      <p class="subtitle">Quiet lettering &amp; spacing on a wooden A-frame</p>
+    </header>
+
+    <div class="layout">
+      <section class="board-stage" aria-label="Chalkboard preview">
+        <div class="a-frame">
+          <div class="frame-leg frame-leg-left" aria-hidden="true"></div>
+          <div class="frame-leg frame-leg-right" aria-hidden="true"></div>
+
+          <div class="wood-frame">
+            <div class="slate" id="chalkboard-slate">
+              <div class="chalk-dust-layer" aria-hidden="true"></div>
+              <div class="light-wash" aria-hidden="true"></div>
+              <div class="chalk-content" id="chalk-preview" role="region" aria-label="Chalkboard text">FRESH BREAD
+&amp; WARM TEA
+
+OPEN AT 7AM</div>
+            </div>
+
+            <div class="chalk-ledge" aria-hidden="true">
+              <div class="chalk-stick"></div>
+              <div class="green-marble" title="A small green glass marble"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="controls-panel" aria-label="Drafting controls">
+        <div class="control-group">
+          <label for="chalk-input">Sign Text</label>
+          <textarea id="chalk-input" rows="5" spellcheck="false">FRESH BREAD
+&amp; WARM TEA
+
+OPEN AT 7AM</textarea>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Alignment</span>
+          <div class="button-row" role="group" aria-label="Text alignment">
+            <button type="button" class="align-btn" data-align="left">Left</button>
+            <button type="button" class="align-btn is-active" data-align="center">Center</button>
+            <button type="button" class="align-btn" data-align="right">Right</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="chalk-size">Chalk Thickness</label>
+          <input type="range" id="chalk-size" min="18" max="52" value="32">
+        </div>
+
+        <div class="control-group">
+          <label for="line-spacing">Line Spacing</label>
+          <input type="range" id="line-spacing" min="1.0" max="2.0" step="0.05" value="1.35">
+        </div>
+
+        <div class="control-group">
+          <label for="dust-level">Chalk Dust</label>
+          <input type="range" id="dust-level" min="0" max="100" value="35">
+        </div>
+
+        <div class="control-group">
+          <label for="light-angle">Morning Light Angle</label>
+          <input type="range" id="light-angle" min="0" max="180" value="35">
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
