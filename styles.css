@@ -33,6 +33,7 @@ body {
   pointer-events: none;
   background: linear-gradient(125deg, rgba(255, 246, 220, 0.55) 0%, rgba(255, 246, 220, 0) 55%);
   z-index: 0;
+  transition: background 140ms ease;
 }
 
 .workspace {
@@ -136,6 +137,7 @@ body {
     radial-gradient(rgba(244, 241, 234, 0.1) 1px, transparent 1px);
   background-size: 19px 19px, 31px 31px;
   background-position: 0 0, 9px 13px;
+  transition: opacity 120ms ease;
 }
 
 .light-wash {
@@ -143,6 +145,7 @@ body {
   inset: 0;
   pointer-events: none;
   background: linear-gradient(125deg, rgba(255, 248, 225, 0.12) 0%, rgba(255, 248, 225, 0) 58%);
+  transition: background 140ms ease;
 }
 
 .chalk-content {
@@ -160,6 +163,7 @@ body {
   text-shadow:
     0 0 2px rgba(244, 241, 234, 0.45),
     1px 1px 0 rgba(255, 255, 255, 0.12);
+  transition: font-size 100ms ease, line-height 100ms ease, opacity 120ms ease;
 }
 
 .chalk-ledge {
@@ -185,91 +189,101 @@ body {
 
 .green-marble {
   position: absolute;
-  right: 16px;
-  top: -10px;
-  width: 16px;
-  height: 16px;
+  right: 18px;
+  top: -9px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 30%, #d8f7df 0%, #4da86b 38%, #1d5932 82%, #11381e 100%);
+  background: radial-gradient(circle at 35% 30%, #b7e4c7 0%, #40916c 45%, #1b4332 100%);
   box-shadow:
-    0 3px 5px rgba(0, 0, 0, 0.45),
-    inset -2px -2px 4px rgba(10, 40, 20, 0.6);
+    0 2px 4px rgba(0, 0, 0, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.55);
 }
 
 .controls-panel {
   background: var(--panel-bg);
   border: 1px solid var(--panel-border);
   border-radius: 10px;
-  padding: 1.35rem 1.4rem;
+  padding: 1.4rem;
+  box-shadow: 0 12px 26px rgba(44, 38, 31, 0.08);
   backdrop-filter: blur(6px);
-  box-shadow: 0 10px 26px rgba(44, 38, 31, 0.08);
 }
 
-.control-group {
-  margin-bottom: 1.1rem;
-}
-
-.control-group:last-child {
-  margin-bottom: 0;
+.control-group + .control-group {
+  margin-top: 1.15rem;
 }
 
 .control-group label,
 .control-label {
   display: block;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--ink-muted);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
   letter-spacing: 0.02em;
 }
 
 textarea {
   width: 100%;
-  padding: 0.65rem 0.75rem;
+  padding: 0.7rem 0.8rem;
   border: 1px solid rgba(107, 68, 35, 0.28);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.85);
-  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.88);
   color: var(--ink-dark);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 0.96rem;
+  line-height: 1.4;
   resize: vertical;
 }
 
-textarea:focus {
-  outline: 2px solid rgba(77, 168, 107, 0.45);
-  border-color: #4da86b;
+textarea:focus,
+input[type="range"]:focus,
+.align-btn:focus {
+  outline: 2px solid var(--wood-mid);
+  outline-offset: 2px;
 }
 
 .button-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.5rem;
 }
 
 .align-btn {
-  flex: 1;
-  padding: 0.45rem 0.6rem;
+  padding: 0.5rem 0.6rem;
   border: 1px solid rgba(107, 68, 35, 0.28);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.72);
   color: var(--ink-dark);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.align-btn:hover {
+  background: rgba(255, 255, 255, 0.95);
 }
 
 .align-btn.is-active {
   background: var(--wood-dark);
-  color: #fdfaf4;
+  color: #fffaf2;
   border-color: var(--wood-dark);
 }
 
 input[type="range"] {
   width: 100%;
-  accent-color: var(--wood-dark);
+  accent-color: var(--wood-mid);
+  cursor: pointer;
 }
 
 @media (max-width: 780px) {
   .layout {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .slate {
+    min-height: 340px;
   }
 }
